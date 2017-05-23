@@ -78,9 +78,11 @@ protected:
     twist_covariance_ = my_scan_matching_get_covariance();
   }
 
-  // The following functions are available if needed, hence completely optional.
-  // They are presented in execution order. The execution order is also recalled
-  // in the pesudo-code page of this wiki.
+  //////////////////////////////////////////////////////////////////////////////////
+  // The following functions are available if needed, hence completely optional.  //
+  // They are presented in execution order. The execution order is also recalled  //
+  // in the pesudo-code page of this wiki.                                        //
+  //////////////////////////////////////////////////////////////////////////////////
 
   bool configureImpl() override
   {
@@ -88,6 +90,8 @@ protected:
     // which itself should be called right after the object instantiation.
     // It allows the scan-matcher to perform some configuration steps such as
     // retrieving ros-parameters and such.
+
+    return true; // configuration went fine.
   }
 
   bool initialize(const sensor_msgs::LaserScanConstPtr& scan_msg) override
@@ -97,6 +101,8 @@ protected:
     // the data processed. e.g. the need of knowing the number of scan's range-readings etc.
 
     // Notice that the first reading is also used internally as the first key-scan.
+
+    return true; // initialization went fine.
   }
 
   void preProcessing() override
@@ -110,12 +116,16 @@ protected:
     // a transform for the yet to come matching.
 
     // Default : return Identity.
+
+    return predicted_tf;
   }
 
   bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
                     const tf::Transform& prediction) override
   {
     // See above.
+
+    return true; // matching went fine.
   }
 
   bool isKeyFrame(const tf::Transform& correction) override
