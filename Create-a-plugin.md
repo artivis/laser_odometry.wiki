@@ -11,8 +11,8 @@ In this package we then create the wrapper class `LaserOdometrMyScanMatcher`.
 Let's first make sure to set everything up for pluginlib to 'see' our plugin.
 To do so there are only two steps: 
 
-- First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :
--- let's assume your class is declared in the namespace laser_odometry --
+- First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :  
+_(let's assume your class is declared in the namespace `laser_odometry`)_
 
 ```cpp
 // Declare this class as a plugin of type LaserOdometrMyScanMatcher,
@@ -37,6 +37,9 @@ This file should be along the line:
 </library>
 ```
 
+For more details, please refer to [pluginlib documentation](http://wiki.ros.org/pluginlib#pluginlib.2BAC8-pluginlib_groovy.Registering.2BAC8-Exporting_a_Plugin).
+
+Now that the package is set-up, we can come to the actual wrapper.  
 The wrapper has very little requirements, actually a single function is **required** to be implemented.  
 However a couple others are available shall you need for instance to initialize your scan matcher on the first scan received or do some post-processing. The overridable functions are detailed below and somewhat summarized in [[the pseudo-code|Overall-execution-pseudo-code]]
 
