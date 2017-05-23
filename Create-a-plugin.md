@@ -18,7 +18,7 @@ The minimal wrapper should be something along the line :
 namespace laser_odometry
 {
 
-class LaserOdometrMyScanMatcher : public LaserOdometryBase
+class LaserOdometryMyScanMatcher : public LaserOdometryBase
 {
   ...
 
@@ -42,7 +42,7 @@ Here is a complete detail of each and every overridable functions :
 namespace laser_odometry
 {
 
-class LaserOdometrMyScanMatcher : public LaserOdometryBase
+class LaserOdometryMyScanMatcher : public LaserOdometryBase
 {
 public:
 
@@ -80,15 +80,81 @@ protected:
 
   // The following functions are available if needed, hence completely optional.
   // They are presented in execution order. The execution order is also recalled
-  // in the [[pesudo-code|Overall-execution-pseudo-code]]
+  // in the pesudo-code page of this wiki.
 
-  bool configureImpl() override;
+  bool configureImpl() override
+  {
+    // This function is called within the LaserOdometryBase::configure() function
+    // which itself should be called right after the object instantiation.
+    // It allows the scan-matcher to perform some configuration steps such as
+    // retrieving ros-parameters and such.
+  }
 
-  bool initialize(const sensor_msgs::LaserScanConstPtr& scan_msg) override;
+  bool initialize(const sensor_msgs::LaserScanConstPtr& scan_msg) override
+  {
+    // This function is called upon the very first reading.
+    // It allows the scan-matcher to perform some initialization that depends on
+    // the data processed. e.g. the need of knowing the number of scan's range-readings etc.
 
-  bool isKeyFrame(const tf::Transform& tf) override;
-  void isKeyFrame() override;
-  void isNotKeyFrame() override;
+    // Notice that the first reading is also used internally as the first key-scan.
+  }
+
+  void preProcessing() override
+  {
+    // Allows the scan-matcher to perform some pre-processing.
+  }
+
+  tf::Transform predict(const tf::Transform& previous_correction) override
+  {
+    // Given the previously estimated correction, allows the scan-matcher to estimate
+    // a transform for the yet to come matching.
+
+    // Default : return Identity.
+  }
+
+  bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
+                    const tf::Transform& prediction) override
+  {
+    // See above.
+  }
+
+  bool isKeyFrame(const tf::Transform& correction) override
+  {
+    // Allows the scan-matcher to draw some heuristics from the estimated correction
+    // (in the laser frame) about whether or not to consider
+    // the current reading as a new key-scan.
+    // Such heuristic could be :
+
+    if (fabs(tf::getYaw(correction.getRotation())) > some_angular_threshold) return true;
+
+    const double x = correction.getOrigin().getX();
+    const double y = correction.getOrigin().getY();
+
+    if (x*x + y*y > some_linear_threshold) return true;
+
+    return false;
+
+    // if we want to create a new key-scan every times the robot moves more
+    // than some distance or rotation.
+
+    // Default : return true.
+    // Every new reading is a new key-scan.
+  }
+
+  void isKeyFrame() override
+  {
+    // Do something in the case of a new key-scan.
+  }
+
+  void isNotKeyFrame() override
+  {
+    // Do something in the case of NO new key-scan.
+  }
+
+  void postProcessing()
+  {
+    // Allows the matcher to perform some post-processing.
+  }
 }
 
 } /* namespace laser_odometry */
