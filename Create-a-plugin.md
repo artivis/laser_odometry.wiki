@@ -45,10 +45,14 @@ class LaserOdometrMyScanMatcher : public LaserOdometryBase
 {
 public:
 
-  LaserOdometrMyScanMatcher()  = default;
-  ~LaserOdometrMyScanMatcher() = default;
-
-  OdomType odomType() const noexcept override;
+  OdomType odomType() const noexcept override
+  {
+    // return a laser_odometry::OdomType. 
+    // Choice is among the following :
+    // Unknown - Default
+    // Odom2D - the scan-matcher estimates a 2D odometry
+    // Odom2D - the scan-matcher estimates a 2D odometry
+  }
 
 protected:
 
