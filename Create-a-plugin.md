@@ -9,7 +9,7 @@ To create a plugin for your scan-matcher (say `my_scan_matcher`), first create a
 In this package we then create the wrapper class `LaserOdometrMyScanMatcher`.
 
 Let's first make sure to set everything up for pluginlib to 'see' our plugin.
-To do so there are only two steps: 
+To do so there are only three steps :
 
 - First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :  
 _(let's assume your class is declared in the namespace `laser_odometry`)_
@@ -35,6 +35,14 @@ This file should be along the line:
    </description>
   </class>
 </library>
+```
+
+-  Third, export the plugin in your `package.xml` :
+
+```xml
+  <export>
+    <laser_odometry_core plugin="${prefix}/laser_odometry_plugins.xml" />
+  </export>
 ```
 
 For more details, please refer to [pluginlib documentation](http://wiki.ros.org/pluginlib#pluginlib.2BAC8-pluginlib_groovy.Registering.2BAC8-Exporting_a_Plugin).
