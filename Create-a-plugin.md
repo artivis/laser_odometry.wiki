@@ -12,6 +12,7 @@ Let's first make sure to set everything up for pluginlib to 'see' our plugin.
 To do so there are only two steps: 
 
 - First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :
+-- let's assume your class is declared in the namespace laser_odometry --
 
 ```cpp
 // Declare this class as a plugin of type LaserOdometrMyScanMatcher,
@@ -20,21 +21,19 @@ To do so there are only two steps:
 
 #include <pluginlib/class_list_macros.h>
 
-PLUGINLIB_EXPORT_CLASS(LaserOdometrMyScanMatcher, laser_odometry::LaserOdometryBase);
+PLUGINLIB_EXPORT_CLASS(laser_odometry::LaserOdometrMyScanMatcher, laser_odometry::LaserOdometryBase);
 ```
 
 -  Second, create a `laser_odometry_plugin.xml` file in the root directory.  
 This file should be along the line:
 
 ```xml
-<library path="lib/liblaser_odometry_csm">
-
-  <class type="laser_odometry::LaserOdometryCsm" base_class_type="laser_odometry::LaserOdometryBase">
+<library path="lib/liblaser_odometry_my_scan_matcher">
+  <class type="laser_odometry::LaserOdometrMyScanMatcher" base_class_type="laser_odometry::LaserOdometryBase">
    <description>
-   This is a rectangle plugin (Hello World !)
+     A laser_odometry plugin for my scan matcher.
    </description>
   </class>
-  
 </library>
 ```
 
