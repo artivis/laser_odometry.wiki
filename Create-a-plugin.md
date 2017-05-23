@@ -9,7 +9,7 @@ To create a plugin for your scan-matcher (say `my_scan_matcher`), first create a
 In this package we then create the wrapper class `LaserOdometrMyScanMatcher`.
 
 The wrapper has very little requirements, actually a single function is **required** to be implemented.  
-However a couple others are available shall you need for instance to initialize your scan matcher on the first scan received or do some post-processing. The overridable functions are detailed below.
+However a couple others are available shall you need for instance to initialize your scan matcher on the first scan received or do some post-processing. The overridable functions are detailed below and somewhat summarized in [[the pseudo-code|Overall-execution-pseudo-code]]
 
 The minimal wrapper should be something along the line : 
 
