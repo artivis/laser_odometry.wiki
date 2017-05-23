@@ -47,11 +47,13 @@ public:
 
   OdomType odomType() const noexcept override
   {
-    // return a laser_odometry::OdomType. 
+    // return a laser_odometry::OdomType enum. 
     // Choice is among the following :
-    // Unknown - Default
-    // Odom2D - the scan-matcher estimates a 2D odometry
-    // Odom2D - the scan-matcher estimates a 2D odometry
+    // Unknown   - default
+    // Odom2D    - the scan-matcher estimates a 2D odometry
+    // Odom2DCov - the scan-matcher estimates a 2D odometry with covariance
+    // Odom3D    - the scan-matcher estimates a 3D odometry
+    // Odom3DCov - the scan-matcher estimates a 3D odometry with covariance
   }
 
 protected:
