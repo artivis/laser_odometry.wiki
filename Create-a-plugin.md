@@ -8,6 +8,36 @@ To create a plugin for your scan-matcher (say `my_scan_matcher`), first create a
 
 In this package we then create the wrapper class `LaserOdometrMyScanMatcher`.
 
+Let's first make sure to set everything up for pluginlib to 'see' our plugin.
+To do so there are only two steps: 
+
+- First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :
+
+```cpp
+// Declare this class as a plugin of type LaserOdometrMyScanMatcher,
+// with base class of type LaserOdometryBase
+// for pluginlib to know.
+
+#include <pluginlib/class_list_macros.h>
+
+PLUGINLIB_EXPORT_CLASS(LaserOdometrMyScanMatcher, laser_odometry::LaserOdometryBase);
+```
+
+-  Second, create a `laser_odometry_plugin.xml` file in the root directory.  
+This file should be along the line:
+
+```xml
+<library path="lib/liblaser_odometry_csm">
+
+  <class type="laser_odometry::LaserOdometryCsm" base_class_type="laser_odometry::LaserOdometryBase">
+   <description>
+   This is a rectangle plugin (Hello World !)
+   </description>
+  </class>
+  
+</library>
+```
+
 The wrapper has very little requirements, actually a single function is **required** to be implemented.  
 However a couple others are available shall you need for instance to initialize your scan matcher on the first scan received or do some post-processing. The overridable functions are detailed below and somewhat summarized in [[the pseudo-code|Overall-execution-pseudo-code]]
 
