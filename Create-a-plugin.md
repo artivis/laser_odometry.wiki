@@ -26,8 +26,9 @@ protected:
 
   bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
                     const tf::Transform& prediction) override;
-
   ...
+
+  MyScanMatcher matcher_;
 }
 
 } /* namespace laser_odometry */
@@ -59,7 +60,27 @@ public:
 protected:
 
   bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
-                    const tf::Transform& prediction) override;
+                    const tf::Transform& prediction) override
+  {
+    // Derived class **must define this function**
+
+    // This function is the core of the plugin as the main computation takes place here.
+    // Given a new reading ' laser_msg ' and the previous key-scan ' reference_scan_ ' 
+    // the scan matching should be something along the line :
+
+    correction_ = my_scan_matching(reference_scan_, laser_msg);
+
+    // Where ' correction_ ' is a tf::Transform that contains 
+    // the estimated transform in the laser frame.
+    // If available, the covariance associated to ' correction_ ' 
+    // should be copied to ' twist_covariance_ '
+
+    twist_covariance_ = my_scan_matching_get_covariance();
+  }
+
+  // The following functions are available if needed, hence completely optional.
+  // They are presented in execution order. The execution order is also recalled
+  // in the [[pesudo-code|Overall-execution-pseudo-code]]
 
   bool configureImpl() override;
 
