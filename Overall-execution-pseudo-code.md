@@ -17,7 +17,7 @@ process :
 
           - isKeyFrame                          [O]
 
-       - if is_keyframe is \b not true
+       - if is_keyframe is Not true
 
           - isNotKeyFrame                       [O]
 
