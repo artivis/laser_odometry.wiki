@@ -31,5 +31,5 @@ process :
        - postProcessing                          [O]
 ```
 
-[X] Symbol marks the necessity for the derived class to override the function.
+[X] Symbol marks the necessity for the derived class to override the function.  
 [O] Symbol marks the optionality for the derived class to override the function.
