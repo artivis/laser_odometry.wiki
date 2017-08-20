@@ -4,7 +4,7 @@
 The `laser_odometry` scheme package relies on [`pluginlib`](http://wiki.ros.org/pluginlib).  
 The plugin is a simple wrapper between a scan-matcher and the `laser_odometry` scheme.
 
-To create a plugin for your scan-matcher (say `my_scan_matcher`), first create a new ROS package `laser_odometry_my_scan_matcher` that depends both on `laser_odometry_core` and your `my_scan_matcher`.
+To create a plugin for your scan-matcher (say `my_scan_matcher`), first create a new ROS package `laser_odometry_my_scan_matcher` that depends both on `laser_odometry_core` and your package `my_scan_matcher`.
 
 In this package we then create the wrapper class `LaserOdometrMyScanMatcher`.
 
@@ -64,8 +64,8 @@ class LaserOdometryMyScanMatcher : public LaserOdometryBase
 
 protected:
 
-  bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
-                    const tf::Transform& prediction) override;
+  bool processImpl(const sensor_msgs::LaserScanConstPtr& laser_msg,
+                   const laser_odometry::Transform& prediction) override;
   ...
 
   MyScanMatcher matcher_;
@@ -99,8 +99,8 @@ public:
 
 protected:
 
-  bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
-                    const tf::Transform& prediction) override
+  bool processImpl(const sensor_msgs::LaserScanConstPtr& laser_msg,
+                   const laser_odometry::Transform& prediction) override
   {
     // Derived class **must define this function**
 
@@ -108,14 +108,19 @@ protected:
     // Given a new reading ' laser_msg ' and the previous key-scan ' reference_scan_ ' 
     // the scan matching should be something along the line :
 
-    correction_ = my_scan_matching(reference_scan_, laser_msg);
+    increment_ = my_scan_matching(reference_scan_, laser_msg);
 
-    // Where ' correction_ ' is a tf::Transform that contains 
-    // the estimated transform in the laser frame.
-    // If available, the covariance associated to ' correction_ ' 
-    // should be copied to ' twist_covariance_ '
+    // Where ' increment_ ' is a laser_odometry::Transform that contains 
+    // the estimated relative transform in the laser frame.
+    // If available, the covariance associated to ' increment_ ' 
+    // should be copied to ' increment_covariance_ ' of type
+    // laser_odometry::Covariance.
+    //
+    // note : laser_odometry::Transform  = Eigen::Transform<Scalar, 3, Eigen::Isometry>
+    //        laser_odometry::Covariance = Eigen::Matrix<Scalar, 6, 6>
+    //        with Scalar = double
 
-    twist_covariance_ = my_scan_matching_get_covariance();
+    increment_covariance_ = my_scan_matching_get_covariance();
   }
 
   //////////////////////////////////////////////////////////////////////////////////
@@ -150,42 +155,43 @@ protected:
     // Allows the scan-matcher to perform some pre-processing.
   }
 
-  tf::Transform predict(const tf::Transform& previous_correction) override
+  laser_odometry::Transform predict(const laser_odometry::Transform& last_increment_in_base) override
   {
-    // Given the previously estimated correction, allows the scan-matcher to estimate
+    // Given the previously estimated increment in the base frame,
+    // allows the scan-matcher to estimate
     // a transform for the yet to come matching.
 
     // Default : return Identity.
 
-    return predicted_tf;
+    return increment_in_base_prior;
   }
 
-  bool process_impl(const sensor_msgs::LaserScanConstPtr& laser_msg,
-                    const tf::Transform& prediction) override
+  bool processImpl(const sensor_msgs::LaserScanConstPtr& laser_msg,
+                   const laser_odometry::Transform& prediction) override
   {
     // See above.
 
     return true; // matching went fine.
   }
 
-  bool isKeyFrame(const tf::Transform& correction) override
+  bool isKeyFrame(const laser_odometry::Transform& increment_in_base) override
   {
     // Allows the scan-matcher to draw some heuristics from the estimated correction
-    // (in the laser frame) about whether or not to consider
+    // (in the base frame) about whether or not to consider
     // the current reading as a new key-scan.
     // Such heuristic could be :
 
-    if (fabs(tf::getYaw(correction.getRotation())) > some_angular_threshold) return true;
+    if (std::abs(laser_odometry::getYaw(increment_in_base.rotation())) > some_angular_threshold) return true;
 
     const double x = correction.getOrigin().getX();
     const double y = correction.getOrigin().getY();
 
-    if (x*x + y*y > some_linear_threshold) return true;
+    if (increment.translation().squaredNorm() > some_linear_threshold_squared) return true;
 
     return false;
 
     // if we want to create a new key-scan every times the robot moves more
-    // than some distance or rotation.
+    // than some linear / angular threshold.
 
     // Default : return true.
     // Every new reading is a new key-scan.
