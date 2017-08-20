@@ -74,8 +74,14 @@ protected:
 } /* namespace laser_odometry */
 ```
 
+**Note**:  
+The `laser_odometry` package is meant to work for both 2d-laser and 3d-laser.  
+Thus it supports both messages  
+- `sensor_msgs::LaserScanConstPtr`
+- `sensor_msgs::PointCloud2ConstPtr`  
+All detailed functions above and below that rely on the input message exists for both message type.
 
-Here is a complete detail of each and every overridable functions :
+Here is a list of overridable functions :
 
 ```cpp
 #include <laser_odometry_core/laser_odometry_core.h>
