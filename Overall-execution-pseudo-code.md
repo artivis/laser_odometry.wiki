@@ -2,27 +2,34 @@
 process :
 
        - if first reading
-           - initialize                         [O]
+           - initialize                          [O]
            - return
 
-       - preProcessing                          [O]
+       - preProcessing                           [O]
 
-       - predict                                [O]
+       - getIncrementPrior
 
-       - process_impl                           [X]
+                     guess_relative_tf_ *IF*
+                  /  set using setInitialGuess
+           return |
+                  \  predict   otherwise         [O]
 
-       - is_keyframe = isKeyFrame(delta_pose)   [O]
+       - process_impl                            [X]
+
+       - posePlusIncrement                       [X]
+
+       - is_keyframe = isKeyFrame(delta_pose)    [O]
 
        - if is_keyframe is true
 
-          - isKeyFrame                          [O]
+          - isKeyFrame                           [O]
 
-       - if is_keyframe is Not true
+       - if is_keyframe is NOT true
 
-          - isNotKeyFrame                       [O]
+          - isNotKeyFrame                        [O]
 
-       - postProcessing                         [O]
+       - postProcessing                          [O]
 ```
 
-[X] Symbol marks the necessity for the derived class to override the function.<br>
-[O] Symbol marks optionality for the derived class to override the function.
+[X] Symbol marks the necessity for the derived class to override the function.
+[O] Symbol marks the optionality for the derived class to override the function.
