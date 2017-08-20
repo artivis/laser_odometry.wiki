@@ -16,7 +16,7 @@ process :
 
        - processImpl                             [X]
 
-       - posePlusIncrement                       [X]
+       - posePlusIncrement                       [O]
 
        - is_keyframe = isKeyFrame(delta_pose)    [O]
 
