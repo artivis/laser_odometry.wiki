@@ -9,12 +9,12 @@ process :
 
        - getIncrementPrior
 
-                     guess_relative_tf_ *IF*
-                  /  set using setInitialGuess
+                     increment_in_base_prior_ *IF*
+                  /  set using setIncrementPrior
            return |
-                  \  predict   otherwise         [O]
+                  \  predict()  otherwise        [O]
 
-       - process_impl                            [X]
+       - processImpl                             [X]
 
        - posePlusIncrement                       [X]
 
