@@ -28,7 +28,7 @@
 # Topics
 ## Subscribed
 `~topic_in` (`sensor_msgs::LaserScan` / `sensor_msgs::PointCloud2`)  
-  Subscribe to either type of message. The node figure-out the message type
+  Subscribe to either types of messages. The node figure-out the message type
   on the first one received and re-wires callbacks accordingly.
 
 ## Published
