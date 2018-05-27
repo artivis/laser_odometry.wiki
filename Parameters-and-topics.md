@@ -12,7 +12,7 @@
 
 ~`fixed_sensor` (bool, default: true)  
   Whether the laser sensor if fixed w.r.t the `base_frame` or not.
-  In case it is set to `true`, the node tries to retrieve the sensor pose from tf
+  In case it is set to `false`, the node tries to retrieve the sensor pose from tf
   prior to each odometry publication.
 
 ~`throttle` (int, default: 1)  
