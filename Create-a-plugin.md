@@ -12,7 +12,7 @@ Let's first make sure to set everything up for pluginlib to 'see' our plugin.
 To do so there are only three steps :
 
 - First, your `LaserOdometrMyScanMatcher.cpp` file should contains at its end the following :  
-_(let's assume your class is declared in the namespace `laser_odometry`)_
+_(let us assume your class is declared in the namespace `laser_odometry`)_
 
 ```cpp
 // Declare this class as a plugin of type LaserOdometrMyScanMatcher,
@@ -76,7 +76,7 @@ protected:
 
 **Note**:  
 The `laser_odometry` package is meant to work for both 2d-laser and 3d-laser.  
-Thus it supports both messages  
+Thus it supports both message types  
 - `sensor_msgs::LaserScanConstPtr`
 - `sensor_msgs::PointCloud2ConstPtr`  
 All detailed functions above and below that rely on the input message exists for both message type.
